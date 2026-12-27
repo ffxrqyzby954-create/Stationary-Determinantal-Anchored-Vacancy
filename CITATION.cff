@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: The anchored vacancy threshold for stationary determinantal processes on real hyperbolic
+  space
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Stationary-Determinantal-Anchored-Vacancy
+keywords:
+- Benjamini Krauz Paquette Question 1.4
+- anchored exponential vacancy
+- stationary determinantal point process
+- hyperbolic space
+- horoball uniqueness
+- Jacobi transform
+- Nazarov uncertainty principle
+- magnetic Laplacian
+- anchored density
+abstract: No in the usual Hermitian positive contraction setting. In all dimensions d >= 2 and
+  at any positive finite intensity, the threshold is exactly p < 1. The negative log of the
+  void probability is little-oh of radius times volume. The law is assumed invariant, allowing
+  a nontrivial phase in the planar kernel.

@@ -1,0 +1,405 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Anchored vacancy for determinantal processes]{The anchored vacancy threshold for stationary determinantal processes on real hyperbolic space}
+\subjclass[2020]{Primary 60G55, 60D05. Secondary 43A85, 58J50, 42B10}
+\keywords{anchored vacancy, determinantal process, hyperbolic space, uncertainty principle, horoball, Jacobi transform}
+\hypersetup{pdftitle={The anchored vacancy threshold for stationary determinantal processes on real hyperbolic space},
+pdfkeywords={Benjamini Krauz Paquette Question 1.4, anchored vacancy, determinantal process, horoball, Jacobi transform}}
+\begin{document}
+\begin{abstract}
+A stationary determinantal process of positive finite intensity on real hyperbolic space
+satisfies anchored $p$-exponential vacancy almost surely exactly for $0<p<1$.
+In particular the endpoint fails. The logarithmic cost of an empty ball of radius $r$ is
+little-oh of $r$ times its volume. We prove the latter assertion by combining a finite-radius
+spectral inequality with uniqueness on horoballs. Stationarity is imposed on the law.
+The proof allows the magnetic phase of a kernel on the hyperbolic plane.
+\end{abstract}
+\maketitle
+
+\section{Statement and the geometry of the threshold}
+Let $X=\HH^d$, $d\ge2$, have curvature $-1$, volume $m$, $h=d-1$, $\rho=h/2$,
+$V(r)=m(B(o,r))\asymp e^{hr}$ for $r\ge1$. By a determinantal process we mean one
+defined on $L^2(X,m)$ by a locally trace class Hermitian operator $0\le K\le I$ with
+the usual local Fredholm determinants \cite{HKPV}. Suppose its law is invariant under the
+connected isometry group $G$, and its intensity is $\ell m$, $0<\ell<\infty$.
+
+Use a fixed cocompact lattice tiling as in \cite{BKP}, with bounded cell diameter $D$,
+common volume $v>0$, and face adjacency of bounded degree. An animal $J$ is a finite
+connected set of cells containing a fixed base cell. For a point configuration $\Pi$ put
+\[
+ W_p=\sup_J\frac{1}{|J|}\sum_{A\in J}\exp(ph\,\dist(A,\Pi)).
+\]
+\begin{theorem}\label{vac}
+Almost surely $W_p<\infty$ for all $0<p<1$ and $W_p=\infty$ for all $p\ge1$.
+In addition, for $H(r)=-\log\PP\{\Pi(B(o,r))=0\}$,
+\begin{equation}\label{hole}
+              \ell V(r)\le H(r)=o(r V(r)).
+\end{equation}
+\end{theorem}
+This settles the vacancy part of \cite[Question 1.4, formula (8)]{BKP} in the negative.
+First we derive the geometric assertion from \eqref{hole}, then prove the hole estimate.
+Only the lower bound in \eqref{hole} is needed for the positive assertion.
+For every bounded Borel $U$ we have
+$\PP\{\Pi(U)=0\}=\det(I-K_U)\le\exp(-\ell m(U))$, with $K_U$ the compression.
+
+\subsection{Subcritical exponents}
+For fixed $J$ and prescribed nonnegative integers $k_A$, the event
+$\dist(A,\Pi)\ge k_A$ for every $A$ forces an empty union $U$ of the open $k_A$-neighborhoods
+of cells with $k_A>0$. Use upper half-space $(z,y)$, with volume $y^{-d}\dd z\dd y$.
+For each $k\ge1$, the map $(z,y)\mapsto(z,e^{-(k-1/2)}y)$ sends the cells with
+$k_A=k$ into $U$, is one-to-one, and multiplies volume by $e^{h(k-1/2)}$. Consequently
+\[
+ m(U)\ge v e^{-h/2}e^{hk}\#\{A:k_A=k\},\qquad
+ \sum_{A\in J} e^{ph k_A}\le |J|+C_p m(U)
+\]
+by summation for $p<1$. Put $a=\ell/C_p$. For $k_A=\lfloor\dist(A,\Pi)\rfloor$ the probability
+that the sum exceeds $L|J|$ is bounded by
+\[
+ e^{(a-a L/2)|J|}\left(\sum_{k\ge0}e^{-(a/2)e^{phk}}\right)^{|J|}.
+\]
+Indeed sum the void bound over all integer lists after retaining half the exponent.
+The number of animals of size $n$ is at most exponential in $n$, by traversing a spanning
+tree twice. Take $L$ large and apply Borel--Cantelli. Rounding costs a bounded factor and
+every distance is finite almost surely by the void bound. Use countably many $p\uparrow1$.
+
+\subsection{The endpoint}
+For each large integer $r$ set $R=3H(r)/h$. A maximal $(2r+1)$-separated set of centers
+in $B(o,R)$ has size at least $V(R)/V(2r+1)$. The number of their empty radius-$r$ balls
+has expectation at least $\exp(2H(r)-O(r))$ and variance at most its mean. Indeed the
+void events for disjoint balls are pairwise negatively correlated by the block determinant
+inequality. Thus almost surely such a hole exists for every sufficiently large integer $r$.
+
+Connect its center $x$ to the base by a geodesic. An animal covering the geodesic and the
+ball can be chosen with at most $C(1+R+V(r))$ cells. Take cells meeting a fixed open
+neighborhood of the union, use general position paths for face connectivity, and bound volume
+by a slightly enlarged ball and a tube of fixed width. For $y\in A\cap B(x,r)$ we have
+$\dist(A,\Pi)\ge r-d(x,y)-D$. Hence
+\[
+ v\sum_{A\in J} e^{h\dist(A,\Pi)}
+ \ \ge\ e^{-hD}\int_{B(x,r)} e^{h(r-d(x,y))}m(dy)
+ \ \ge\ c r V(r).
+\]
+By \eqref{hole} the ratio tends to infinity. This proves the endpoint and hence all $p>1$.
+
+\section{From invariance in law to a homogeneous line bundle}\label{bundle}
+We give the reduction because an invariant law can have a kernel with a nontrivial phase.
+A measurable Gram representation of $K$ is
+$K(x,y)=\ell\langle v_x,v_y\rangle$ for unit vectors in a separable complex Hilbert space,
+up to null sets. Here the inner product is linear in its second variable.
+Indeed take the coordinates to be the conjugates of the images of an orthonormal basis under
+$K^{1/2}$ divided by $\sqrt\ell$. Local trace gives the diagonal sum almost everywhere.
+Put $P_x=v_x v_x^*$, a rank-one projection viewed in Hilbert--Schmidt space.
+
+\begin{lemma}
+After a measurable change of phase one can regard $K$ as a continuous equivariant kernel
+on a homogeneous Hermitian line bundle over $X$ for the universal cover $\widetilde G$.
+There is an invariant unitary connection with parallel transport $\tau_{xy}$ from $y$ to $x$
+along the geodesic such that
+\begin{equation}\label{rad}
+                 K(x,y)=\tau_{xy} k(d(x,y))
+\end{equation}
+in unitary frames, for a continuous real function $k$. In $d\ge3$ the bundle action may
+be taken scalar with the ordinary flat connection.
+\end{lemma}
+\begin{proof}
+The two-point correlation identifies $\tr(P_xP_y)$ almost everywhere, invariant for each
+fixed $g\in G$. Average $P$ on balls of radius $\delta$ to get continuous fields $P^\delta$.
+For any $\delta,\delta'$ the squared norm of $P_x^\delta-P_x^{\delta'}$ is constant in $x$:
+expand into integrals of the invariant two-point function. Thus by differentiation at one
+Lebesgue point the averages converge uniformly as $\delta\downarrow0$. The resulting continuous
+version consists everywhere of rank-one projections. The determinants of finite Gram matrices
+are continuous by taking local unit sections. By invariance of all correlation functions
+they are invariant everywhere under simultaneous motion.
+
+For a cycle of lines with consecutive overlaps nonzero, the product of inner products around
+it is invariant. For a triangle or a chordless cycle of length at least four, expansion of the
+principal determinant determines the real part of this product, since all other terms involve
+only singletons and disjoint edge pairs. Its modulus is known. The product varies continuously,
+so connectedness removes the conjugation ambiguity. A nonzero chord splits a cycle into two,
+with the product multiplied by the squared modulus of the chord. This proves the assertion
+by induction, and repeated vertices may be split off.
+
+The nonorthogonality graph is connected by continuity and path connectedness of $X$.
+Fix a vector on the base line and a target unit vector on its translate. Propagate the
+choice of phase along nonorthogonal chains so as to preserve the inner products. The cycle
+identity gives consistency, and the equality of Gram matrices gives a unitary on the closed
+span, unique up to a common phase. These unitaries form a continuous projective representation:
+locally choose the target base vector continuously and use fixed finite chains for each vector,
+then density for strong continuity. By Bargmann's lifting theorem \cite{Bar}, since the Lie
+algebra is semisimple, this lifts on $\widetilde G$ to a unitary representation.
+
+The stabilizer of the origin acts on the base line by a character. The translates thus
+identify the field of lines with the associated homogeneous line bundle, using the base
+character. Its smooth structure is the associated bundle structure, independent of any
+differentiability of the vectors in Hilbert space. In local unit frames $K$ is the matrix
+of the maps $\ell P_x$ restricted to the line at $y$. This gives the equivariance and
+continuity claimed above. Changing frames is unitary multiplication and preserves all
+compressions. The stabilizer is connected and for $d\ge3$ has semisimple Lie algebra, so
+then its character is trivial. In all cases use the invariant connection from the Cartan
+splitting, with the translates of the noncompact summand as horizontal spaces. Dividing by
+parallel transport gives an invariant scalar, depending only on distance by two-point
+homogeneity. Hermitian symmetry makes it real.
+\end{proof}
+
+\section{Spectral coordinates}
+Here and below sections are measured using $m$. In dimension two the curvature of the
+connection is $iB$ times area for some real $B$, by invariance. In a radial parallel frame
+the connection form is $iB(\cosh r-1)\dd\theta$, by integration from the origin.
+Put $B=0$ in the other dimensions. Let $L=\nabla^*\nabla-B^2$, self-adjoint with compactly
+supported smooth core by completeness \cite{BMS}. On radial sections in a parallel frame,
+$Lu=(\rho^2+\lambda^2)u$ has regular solution $u_\lambda(0)=1$, $u'_\lambda(0)=0$ with
+\begin{equation}\label{ode}
+ u''+h\coth r\,u'+(\rho^2+\lambda^2+B^2\operatorname{sech}^2(r/2))u=0 .
+\end{equation}
+Indeed in dimension two the angular contribution to $\nabla^*\nabla$ is $B^2\tanh^2(r/2)$
+on radial sections. Define $Q_\lambda(x,y)=\tau_{xy}u_\lambda(d(x,y))$.
+
+\begin{lemma}\label{spectral}
+There is a scalar measure $\nu$ on $[0,\infty)$ together with finitely many points
+$i\kappa_j$, $\kappa_j>0$, such that for bounded spectral multipliers of compact spectral
+support the kernel is
+\[
+        M(L)(x,y)=\int M(\rho^2+\lambda^2) Q_\lambda(x,y)\,\nu(d\lambda).
+\]
+On $(0,\infty)$ the density $w$ is positive and continuous, with $w(\lambda)\asymp
+\lambda^{d-1}$ for $\lambda\ge1$, and $\nu$ is locally finite.
+The operator $K$ is a spectral multiplier $a(\lambda)$, $0\le a\le1$, with
+$\int a\dd\nu=\ell$.
+\end{lemma}
+\begin{proof}
+We spell out the use of the rank-one Jacobi inversion and Plancherel theorems
+\cite{Koo,HOS}. For $d\ge3$ the Jacobi parameters are
+$(\alpha,\beta)=(d/2-1,-1/2)$ with argument $r$ and spectral parameter $\lambda$.
+For $d=2$ set $t=r/2$, $b=|B|$ and write $u=\cosh^{2b}(t)v(t)$.
+Direct substitution gives
+\[
+ v''+(\coth t+(4b+1)\tanh t)v'+((1+2b)^2+4\lambda^2)v=0 .
+\]
+The squared factor changes the radial volume to a constant times
+$\sinh t\,\cosh^{4b+1}t\dd t$. Thus these are Jacobi parameters $(0,2b)$ with frequency
+$2\lambda$. In either case the radial spectral transform is the integral against $u_\lambda$
+with radial volume, and is unitary onto scalar $L^2(\nu)$ with the corresponding normalization.
+The smooth even compactly supported radial functions are a core, by averaging the smooth core
+against rotations with the base character removed. In particular the regular solution selects
+the radial realization at zero.
+
+For clarity, the Jacobi continuous density at frequency $\xi>0$ is proportional to
+\[
+ \left|\frac{\Gamma((1+\alpha+\beta+i\xi)/2)
+                 \Gamma((1+\alpha-\beta+i\xi)/2)}{\Gamma(i\xi)}\right|^2 ,
+\]
+with possible discrete frequencies $i(|\beta|-\alpha-1-2j)$ for nonnegative integers $j$
+with positive parenthesis. This gives the assertions about $\nu$ by Stirling's formula.
+The kernel formula follows by radial inversion about each center. More explicitly, the
+spectral multiplier commutes with the stabilizer, and evaluation at the center keeps only
+the radial average after transporting values back to the center. Functions with bounded
+spectral support are smooth by local elliptic regularity. Radial inversion at zero, then
+invariance, gives the displayed formula on compactly supported smooth inputs.
+
+To check the multiplier assertion, first $K$ commutes with $L$. For a smooth compactly
+supported even function of distance in \eqref{rad}, applying $L$ at either end, with the dual
+connection at the input, gives the same radial expression by \eqref{ode}. Approximate $k$
+uniformly on compact intervals by such functions to get this equality in distributions. Hence
+$LKf=KLf$ on the smooth core in the weak sense, and essential self-adjointness and closedness
+give commutation with the resolvent. On the radial subspace $K$ therefore acts by a multiplier,
+since the radial spectrum is simple. Its translates span a dense subspace, as can also be seen
+by testing orthogonality against shrinking radial bumps centered at every point and applying
+differentiation. Equivariance now gives the same multiplier on all sections. Finally truncate
+$a$ to increasing bounded spectral sets. The local traces of the truncations are the diagonal
+integrals of their continuous positive kernels, and increase to the local trace of $K$.
+This gives the asserted integral.
+\end{proof}
+
+\section{Two uncertainty estimates}
+For a smooth section $f$ supported in $B(o,r)$ put
+\[
+ F(\lambda)=\iint \langle f(x),Q_\lambda(x,y)f(y)\rangle m(dx)m(dy).
+\]
+This is even, nonnegative on the real axis and at the discrete frequencies, and
+$\int F\dd\nu=\|f\|^2$ by Lemma~\ref{spectral} and continuity. It is the Fourier transform
+of a function supported on $[-2r,2r]$. Indeed, for each $x$ in the support, the inner
+integration is the radial Jacobi transform about $x$ of a smooth radial average supported in
+distance $2r$, with the change of weight in dimension two described above. The Jacobi
+Paley--Wiener theorem \cite{Koo,HOS} gives exponential type at most $2r$ and rapid decay on
+the real line. The rescaling of frequency in dimension two cancels the rescaling of distance.
+The estimates are uniform over this compact family of centers, by continuity of the transform
+on smooth functions of fixed compact support. Ordinary Paley--Wiener gives the assertion.
+
+\begin{lemma}\label{gap}
+For some $C$ and all $r\ge1$,
+$\|K_{B(o,r)}\|\le1-e^{-Cr}$.
+\end{lemma}
+\begin{proof}
+Let $E\subset\R$ be $[-1,1]$ together with the reflection-symmetric extension of the real
+set where $a>1/2$. It has finite length and finite $w$-measure, extending $w$ evenly.
+By Nazarov's one-dimensional uncertainty inequality \cite{Naz}, applied to the inverse
+Fourier transform of $F$ and the sets $[-2r,2r]$, $E$,
+\[
+ \|F\|_2^2\le C e^{Cr}\int_{\R\setminus E} |F(\lambda)|^2\dd\lambda
+ \le C' e^{Cr}\|F\|_\infty\int_{\R\setminus E} F(\lambda)w(\lambda)\dd\lambda .
+\]
+All unweighted norms here are on the real line. Fourier inversion and Cauchy--Schwarz
+give $|F(z)|\le C\sqrt r\,e^{2r|\Im z|}\|F\|_2$. Hence the integral of $F$ on $E$
+against the continuous measure and its values at the finitely many discrete frequencies are
+bounded by $C e^{C'r}$ times the last integral off $E$. This accounts also for any discrete
+spectral mass where $a=1$. It follows that
+\[
+ \|f\|^2\le C e^{C'r}\langle f,(I-K)f\rangle
+\]
+because $1-a\ge1/2$ off $E$. Use density and enlarge the constant.
+\end{proof}
+
+\begin{lemma}\label{horo}
+No nonzero $L^2$ section supported in a horoball can satisfy $Kf=f$.
+\end{lemma}
+\begin{proof}
+Let $U$ be a horoball and fix a center $x$. In a parallel frame about $x$ the spherical
+fraction of $U$ at radius $t$ is at most $C_x e^{-\rho t}$ for $t\ge1$.
+Indeed after an isometry sending $x$ to $(0,1)$ and the ideal point to infinity, $U$ is
+$y>c_x$. The height in direction $\theta$ from the upward axis is
+$(\cosh t-\sinh t\cos\theta)^{-1}$, so the cap has angular radius $O_x(e^{-t/2})$.
+
+For any compact set of frequencies in $|\Im\lambda|<\delta<\rho/2$, we have uniformly
+\begin{equation}\label{radbd}
+ |u_\lambda(t)|\le C(1+t)e^{-(\rho-\delta)t},\qquad t\ge1 .
+\end{equation}
+Indeed $(\sinh t)^\rho u_\lambda(t)$ solves $v''+(\lambda^2+q(t))v=0$ with
+$q(t)=\rho(1-\rho)\operatorname{csch}^2 t+B^2\operatorname{sech}^2(t/2)$.
+Variation of constants from $1$, using $|\sin(\lambda v)/\lambda|\le v e^{\delta v}$
+for $v\ge0$, followed by Gronwall with integrable weight $(1+t)|q(t)|$, gives the bound.
+
+Consequently $Q_\lambda(x,\cdot)$ restricted to $U$ is locally uniformly square integrable
+in that strip, since the shell volume is $O_x(e^{\rho t})$. For $f$ supported in $U$ the
+integral $\int_U Q_\lambda(x,y) f(y)m(dy)$ is holomorphic there by truncation and
+\eqref{radbd}. On the real axis it represents the Jacobi transform of the radial projection
+about $x$, identified with the fiber at $x$. To see this for $L^2$ input, truncate to balls
+about $x$ and use both radial Plancherel convergence and the local uniform integral bound.
+
+If $Kf=f$, each such radial projection is spectrally supported on $\{a=1\}$, since averaging
+against the stabilizer character commutes with $K$. On the continuous spectrum that set has
+finite $\nu$-measure. Hence the holomorphic function vanishes on a real set of positive measure
+and so vanishes identically in the strip. All radial projections of the continuous spectral
+part of $f$ thus vanish. The translates of the radial subspace are total, proving that $f$
+is a sum of sections in the finitely many discrete eigenspaces of $L$. Each is real analytic
+in local analytic gauges by analytic elliptic regularity, using the displayed connection form
+about each center. Such a sum vanishing on the open exterior of $U$ vanishes everywhere.
+\end{proof}
+
+\section{An averaged estimate up to the spectral edge}
+For a ball $A$ or a horoball $A$ write $P_A$ for spatial restriction by multiplication and
+$K_A=P_A K P_A$ on the whole space. Fix a unit vector at $o$, and denote the kernel column
+at $o$ applied to this vector by $g$. Then $\|g\|_2^2\le\ell$, by $K^2\le K$ tested on
+normalized approximate point masses of integral one followed by Fatou and continuity.
+For integers $n\ge2$ put
+\[
+        b_n(A)=\langle P_A g,K_A^{n-2}P_A g\rangle .
+\]
+These numbers lie in $[0,\ell]$. Write $U_u=\{(z,y):y>e^{-u}\}$ and $B_r=B(o,r)$.
+We have
+\begin{equation}\label{trace}
+ \lim_{r\to\infty}\frac{\tr K_{B_r}^n}{V(r)}
+      =\int_0^\infty h e^{-hu} b_n(U_u)\dd u .
+\end{equation}
+Indeed integrate the diagonal of the power with its root uniform in $B_r$.
+The depth $u$ from the boundary has density proportional to $\sinh^h(r-u)$ on $(0,r)$,
+converging to $h e^{-hu}$ and bounded by $C e^{-hu}$ for $r\ge1$. Transport the root to $o$
+and the center to $(0,e^{r-u})$ by an orientation-preserving isometry. The rooted diagonal
+is $b_n$ on the transported ball by equivariance. Its bottom and top heights are $e^{-u}$
+and $e^{2r-u}$. The indicators converge almost everywhere to that of $U_u$, so the corresponding
+multiplication operators and compressed powers converge strongly. This proves \eqref{trace}
+by dominated convergence.
+
+By Lemma~\ref{horo}, $K_{U_u}$ has no eigenvector of eigenvalue one: equality in its quadratic
+form forces the vector to be supported there and fixed by $K$. The spectral theorem shows
+$b_n(U_u)\to0$, so the right hand side of \eqref{trace} tends to zero as $n\to\infty$.
+For fixed $n\ge2$ expand the Fredholm determinant for $H(r)$. The terms of orders below $n$
+cost at most $\ell V(r)\sum_{j<n}1/j$. The rest cost at most
+\[
+ \tr(K_{B_r}^n)\sum_{j\ge n}\frac{(1-e^{-Cr})^{j-n}}j
+          \le C' r\,\tr(K_{B_r}^n)
+\]
+by Lemma~\ref{gap}, with $C'$ independent of $n$. Divide by $rV(r)$ and let first $r$
+and then $n$ tend to infinity. This proves \eqref{hole} and completes Theorem~\ref{vac}.
+
+\section{Two readings of the density condition}
+For precision, the display (7) in \cite{BKP} raises the \emph{total} number of points in an
+animal to power $p$. With this reading the supremum after division by $|J|$ is infinite almost
+surely for every $p>1$. Indeed choose a deterministic animal of size $2^j$ for every $j$.
+Its count has mean $\ell v 2^j$ and variance at most the mean by the Bernoulli representation
+of determinantal counts. Chebyshev and Borel--Cantelli suffice. For $p=1$ the usual exponential
+moment bound and animal enumeration give finiteness.
+
+The alternative of summing the $p$th powers of individual cell counts $N_A$ has a different
+answer. For the real Berezin family it is finite after division by $|J|$ and supremum over
+$J$ precisely for $0<p\le1+1/d$, using the fixed-window estimates of \cite{Crowd}.
+Indeed the upper tail gives $\E\exp(c N_A^{1+1/d})<\infty$ for some $c>0$, uniformly in $A$.
+Cell boundaries are null almost surely. Negative association, first for truncated functions
+and then by monotone convergence, gives the product upper bound on the exponential moment for
+each animal. Enumeration proves finiteness. Conversely there are at least $c_1 e^{hR}$ cells
+meeting $B(o,R)$, each with probability at least $\exp(-C n^{1+1/d})$ of containing $n$ or
+more points. Choose $n=\lfloor c_2 R^{d/(d+1)}\rfloor$ with $c_2$ small. Negative association
+bounds the variance of the number of such crowded cells by its exponentially growing mean.
+Almost surely for every large integer $R$ one such cell exists and can be joined to the base
+by $O(R)$ cells. This proves divergence for the remaining $p$.
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{BKP} I. Benjamini, Y. Krauz and E. Paquette,
+\emph{Anchored expansion of Delaunay complexes in real hyperbolic space and stationary point processes},
+Probab. Theory Related Fields \textbf{181} (2021), 197--209.
+\href{https://doi.org/10.1007/s00440-021-01076-y}{doi:10.1007/s00440-021-01076-y}.
+Question numbers refer to the longer \href{https://arxiv.org/abs/2008.01063}{arXiv:2008.01063}.
+\bibitem{HKPV} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian Analytic Functions
+and Determinantal Point Processes}, University Lecture Series 51, Amer. Math. Soc., 2009.
+\bibitem{Bar} V. Bargmann, \emph{On unitary ray representations of continuous groups},
+Ann. of Math. \textbf{59} (1954), 1--46. \href{https://doi.org/10.2307/1969831}{doi:10.2307/1969831}.
+\bibitem{BMS} M. Braverman, O. Milatovic and M. Shubin, \emph{Essential self-adjointness of
+Schr\"odinger-type operators on manifolds}, \href{https://arxiv.org/abs/math/0201231}{arXiv:math/0201231}.
+\bibitem{HOS} T. Honda, H. Oda and N. Shimeno, \emph{Inversion formula for the hypergeometric
+Fourier transform associated with a root system of type $BC$},
+\href{https://arxiv.org/abs/2007.08281}{arXiv:2007.08281}, especially Theorems 5.5 and 5.7.
+\bibitem{Koo} T. H. Koornwinder, \emph{Jacobi functions and analysis on noncompact semisimple
+Lie groups}, Special Functions, Group Theoretical Aspects and Applications, Reidel, 1984, 1--85.
+\bibitem{Naz} F. L. Nazarov, \emph{Local estimates for exponential polynomials and their
+applications to inequalities of the uncertainty principle type}, St. Petersburg Math. J.
+\textbf{5} (1994), 663--717. See also P. Jaming,
+\href{https://arxiv.org/abs/math/0612367}{arXiv:math/0612367}.
+\bibitem{Crowd} Z. Liu, \emph{Overcrowding in the real hyperbolic Berezin process and the
+capacity of a real set in the Lie ball}, 2026,
+\href{https://github.com/ffxrqyzby954-create/Hyperbolic-Berezin-Overcrowding-Capacity}{companion preprint}, Theorem 1.
+\end{thebibliography}
+\end{document}
