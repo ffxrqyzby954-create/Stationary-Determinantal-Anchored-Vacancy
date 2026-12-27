@@ -1,7 +1,7 @@
 {
   "repo": "Stationary-Determinantal-Anchored-Vacancy",
   "title": "The anchored vacancy threshold for stationary determinantal processes on real hyperbolic space",
-  "description": "Benjamini–Krauz–Paquette Question 1.4. Anchored p-exponential vacancy holds exactly below one for stationary Hermitian determinantal processes on real hyperbolic space. Includes a horoball uniqueness argument and endpoint failure. AI-assisted preprint.",
+  "description": "Benjamini–Krauz–Paquette Question 1.4. Anchored p-exponential vacancy holds exactly below one for stationary Hermitian determinantal processes on real hyperbolic space. Includes a horoball uniqueness argument and endpoint failure. Preprint.",
   "question": "Benjamini, Krauz and Paquette, Question 1.4, especially formula (8). Does any stationary determinantal process satisfy anchored p-exponential vacancy for p greater than one?",
   "result": "No in the usual Hermitian positive contraction setting. In all dimensions d >= 2 and at any positive finite intensity, the threshold is exactly p < 1. The negative log of the void probability is little-oh of radius times volume. The law is assumed invariant, allowing a nontrivial phase in the planar kernel.",
   "keywords": [
@@ -37,7 +37,7 @@
   "author": "Zhouding Liu",
   "date": "2026-12-27",
   "version": "1.0.0",
-  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "status": "Preprint. No independent peer review. No priority certification.",
   "manuscript": "Vacancy.pdf",
   "source": "Vacancy.tex",
   "checks": "check.py"

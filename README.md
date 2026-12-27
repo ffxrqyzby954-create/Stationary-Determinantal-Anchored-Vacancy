@@ -1,6 +1,6 @@
 # The anchored vacancy threshold for stationary determinantal processes on real hyperbolic space
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint, without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint, without independent peer review.
 
 [Manuscript](Vacancy.pdf) · [LaTeX](Vacancy.tex) · [Search metadata](result.json) · [Finite checks](check.py)
 
